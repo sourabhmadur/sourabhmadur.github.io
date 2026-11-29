@@ -53,19 +53,5 @@ const contentHtml = marked.parse(post.content);
       class="prose dark:prose-invert prose-a:text-blue-600 dark:prose-a:text-blue-300 prose-a:underline-offset-4 prose-headings:mb-2 prose-p:text-gray-600 dark:prose-p:text-[#b3b3b3]"
       set:html={contentHtml}
     />
-
-    <section class="mt-16 pt-6 border-t border-gray-200 dark:border-gray-800">
-      <h2 class="text-lg font-medium mb-4">Cite this post</h2>
-      <p class="text-sm mb-4">
-        {identity.name} ({new Date(post.pub_date).getFullYear()}). <em>{post.title}</em>. sourabhmadur.github.io. https://sourabhmadur.github.io/blog/{post.slug}/
-      </p>
-      <pre class="text-xs bg-gray-bg-light dark:bg-gray-bg rounded-lg p-4 overflow-x-auto whitespace-pre-wrap break-words"><code>{`@misc{madur${new Date(post.pub_date).getFullYear()}_${post.slug.replace(/-/g, "_")},
-  author       = {${identity.name}},
-  title        = {${post.title}},
-  year         = {${new Date(post.pub_date).getFullYear()}},
-  howpublished = {\\url{https://sourabhmadur.github.io/blog/${post.slug}/}},
-  publisher    = {sourabhmadur.github.io}
-}`}</code></pre>
-    </section>
   </section>
 </Layout>
