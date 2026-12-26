@@ -3,6 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import ProjectCover from "../components/ProjectCover.astro";
 import { projects } from "../data/projects";
 
+// Projects with cover art in ProjectCover.astro.
+const covers = ["mcp-servers", "agent-sdk-starter"];
+
 const seo = {
   title: "Projects | Sourabh Madur",
   description: "Projects by Sourabh Madur: Focus Guard, an AI focus extension for Chrome, plus MCP servers and agent tooling.",
@@ -33,7 +36,7 @@ const seo = {
               <img src={p.image.src} alt={p.image.alt} loading="lazy" class="block mx-auto" />
             </div>
           ) : (
-            <ProjectCover slug={p.slug} />
+            covers.includes(p.slug) && <ProjectCover slug={p.slug} />
           )}
           <div>
             <p class="text-xs uppercase tracking-wider opacity-50 mb-2">{p.category}</p>
