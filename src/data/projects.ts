@@ -8,6 +8,7 @@ export type Project = {
   category: "Research" | "Product" | "Tools" | "Teaching";
   links: { label: string; url: string }[];
   video?: string; // YouTube video id, shown instead of a cover
+  image?: { src: string; alt: string }; // shown instead of a cover
   download?: { label: string; url: string; note: string; countItem?: string };
   install?: string[];
 };
@@ -78,5 +79,26 @@ export const projects: Project[] = [
     tech: ["Python", "Claude Agent SDK", "MCP", "asyncio"],
     category: "Teaching",
     links: [{ label: "Code", url: "https://github.com/sourabhmadur/claude-agent-sdk-starter" }],
+  },
+  {
+    slug: "learning-reinforce-from-scratch",
+    title: "RL: Learning REINFORCE from scratch in pytorch",
+    tagline: "REINFORCE and REINFORCE with baseline on Cart Pole: what I tried and what worked.",
+    description:
+      "I was curious how REINFORCE works, so I tried writing it from scratch in PyTorch on the Cart Pole environment, first without a baseline and then with one.",
+    highlights: [
+      "Learning rate sensitivity with baseline: 1e-3 oscillates wildly, 1e-5 is too slow to learn anything, 3e-4 converges.",
+      "Solved at episode 1407 with baseline (100-episode average of at least 475).",
+    ],
+    tech: ["PyTorch"],
+    category: "Research",
+    image: {
+      src: "https://raw.githubusercontent.com/sourabhmadur/Reinforcement-Learning-Playground/main/policy_gradient_methods/REINFORCE/REINFORCE_MC_baseline/reinforce_cartpole_baseline.gif",
+      alt: "Trained policy balancing the pole for 495 steps",
+    },
+    links: [
+      { label: "Read the write-up", url: "/projects/learning-reinforce-from-scratch/" },
+      { label: "Code", url: "https://github.com/sourabhmadur/Reinforcement-Learning-Playground" },
+    ],
   },
 ];

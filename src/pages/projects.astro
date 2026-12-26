@@ -28,6 +28,10 @@ const seo = {
                 allowfullscreen
               ></iframe>
             </div>
+          ) : p.image ? (
+            <div class="rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white">
+              <img src={p.image.src} alt={p.image.alt} loading="lazy" class="block mx-auto" />
+            </div>
           ) : (
             <ProjectCover slug={p.slug} />
           )}

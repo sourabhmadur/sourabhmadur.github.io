@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { projects } from "../../data/projects";
+import { Content } from "../../data/learning-reinforce-from-scratch.md";
+
+const project = projects.find((p) => p.slug === "learning-reinforce-from-scratch")!;
+---
+
+<Layout seo={{ title: project.title, description: project.tagline }}>
+  <section class="mt-10 max-w-2xl mx-auto px-6">
+    <h1 class="font-bold text-3xl mb-4">{project.title}</h1>
+    <p class="opacity-60 mb-10">{project.tagline}</p>
+
+    <article
+      class="prose dark:prose-invert prose-a:text-blue-600 dark:prose-a:text-blue-300 prose-a:underline-offset-4 prose-headings:mb-2 prose-p:text-gray-600 dark:prose-p:text-[#b3b3b3]"
+    >
+      <Content />
+    </article>
+  </section>
+</Layout>
