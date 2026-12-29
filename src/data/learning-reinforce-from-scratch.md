@@ -1,4 +1,4 @@
-I was curious how REINFORCE works, so I tried writing it from scratch in PyTorch on the Cart Pole environment, first without a baseline and then with one. These are my notes. Code is [here](https://github.com/sourabhmadur/Reinforcement-Learning-Playground).
+I implemented the most vanilla policy gradient method, REINFORCE, from scratch in PyTorch to revisit it. I ran it on the Cart Pole environment, first without a baseline and then with one. These are my notes. Code is [here](https://github.com/sourabhmadur/Reinforcement-Learning-Playground).
 
 ## REINFORCE
 
@@ -6,10 +6,11 @@ The algorithm, from Sutton-Barto:
 
 ![REINFORCE algorithm from Sutton-Barto](https://raw.githubusercontent.com/sourabhmadur/Reinforcement-Learning-Playground/0aa4f5be26f236fe5e7051f16de03940c5b353fc/policy_gradient_methods/REINFORCE/algorithm.png)
 
-**Questions that came up**
+**Design choices**
 
-- **What network to use for the policy?** Inputs and outputs are fixed. Prefer shallower networks, as deep networks are harder to train on noisier gradients.
-- **What gamma to use?** Think about the problem: how many steps to look ahead to attribute the current action.
+- **Policy network:** one hidden layer of 128 units with ReLU. The inputs (4 state values) and output (probability of pushing right) are fixed by the environment. I kept it shallow because deeper networks are harder to train on noisy gradients.
+- **Discount factor:** `gamma = 0.99`, raised from `0.9`. I chose it by how many steps ahead the current action should get credit for: `0.9` looks only about 10 steps ahead, while `0.99` looks about 100, which suits episodes of up to 500 steps better.
+- **Learning rate:** `alpha = 1e-4`, lowered from `1e-2`. Each update is scaled by the return `G`, which can reach about 100 with `gamma = 0.99` (about 10 with `0.9`), so a large `alpha` makes the steps too big and noisy.
 
 **Problems**
 

@@ -17,10 +17,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "learning-reinforce-from-scratch",
-    title: "RL: Learning REINFORCE from scratch in pytorch",
+    title: "RL: Revisiting REINFORCE from scratch in pytorch",
     tagline: "REINFORCE and REINFORCE with baseline on Cart Pole: what I tried and what worked.",
     description:
-      "I was curious how REINFORCE works, so I tried writing it from scratch in PyTorch on the Cart Pole environment, first without a baseline and then with one.",
+      "I implemented the most vanilla policy gradient method, REINFORCE, from scratch in PyTorch to revisit it. I ran it on the Cart Pole environment, first without a baseline and then with one.",
     highlights: [
       "Learning rate sensitivity with baseline: 1e-3 oscillates wildly, 1e-5 is too slow to learn anything, 3e-4 converges.",
       "Solved at episode 1407 with baseline (100-episode average of at least 475).",
